@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "spec_type": "swagger",
+    "spec_version": "2.0",
+    "title": "go-promo-engine API Documentation",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "https://[Prod] https://go-promo-engine.prod.amartha.id/api/v1",
+      "description": "default"
+    }
+  ],
+  "endpoints": [
+    {
+      "path": "/api/v1/referrals/referral_codes/:referral_code",
+      "method": "GET",
+      "summary": "",
+      "description": "Get referral by referral code",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [
+        {
+          "name": "referral_code",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBody": { "required": false },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Successful response containing referral code details",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_models.ReferralCode"
+          }
+        },
+        {
+          "status": 400,
+          "description": "Bad Request. This can happen if request failed to parse",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/referrals/referral_codes/referee",
+      "method": "POST",
+      "summary": "",
+      "description": "Submit referral code",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [
+        {
+          "name": "RequestSubmitReferral",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestSubmitReferral"
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Successful response containing success boolean",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseSubmitReferral"
+          }
+        },
+        {
+          "status": 400,
+          "description": "Bad Request. This can happen if request failed to parse",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "summary": "Health Check",
+      "description": "Checking http service health and db connection",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [],
+      "requestBody": { "required": false },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Success",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.SuccessModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/promotions",
+      "method": "GET",
+      "summary": "",
+      "description": "Get list promo with filter by code, amount and category",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [
+        { "name": "status", "in": "query", "required": true, "type": "string" },
+        {
+          "name": "paymentType",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBody": { "required": false },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Successful response containing list promo",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseListPromo"
+          }
+        },
+        {
+          "status": 400,
+          "description": "Bad Request. This can happen if request failed to parse",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/promotions/lock",
+      "method": "POST",
+      "summary": "",
+      "description": "API for locking and validating the promo before redeemed",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [
+        {
+          "name": "RequestPromo",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestPromo"
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Successful response containing rollback id and status boolean",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseLockPromo"
+          }
+        },
+        {
+          "status": 400,
+          "description": "Bad Request. This can happen if request failed to parse",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/promotions/redeem",
+      "method": "POST",
+      "summary": "",
+      "description": "API for locking and validating the promo before redeemed",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [
+        {
+          "name": "RequestPromo",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestPromo"
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Successful response containing rollback id and status boolean",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseLockPromo"
+          }
+        },
+        {
+          "status": 400,
+          "description": "Bad Request. This can happen if request failed to parse",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/promotions/rollback",
+      "method": "POST",
+      "summary": "",
+      "description": "Rollback redeemed promo by redeem_id",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [],
+      "requestBody": { "required": false },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Successful response containing rollback id and status boolean",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponsePromoRollback"
+          }
+        },
+        {
+          "status": 400,
+          "description": "Bad Request. This can happen if request failed to parse",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/referrals",
+      "method": "POST",
+      "summary": "",
+      "description": "API for creating referral code associated with afin registered user",
+      "auth": {
+        "required": false,
+        "type": "None",
+        "location": "none",
+        "name": "",
+        "scopes": []
+      },
+      "parameters": [
+        {
+          "name": "RequestCreateReferral",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestCreateReferral"
+        }
+      },
+      "responses": [
+        {
+          "status": 200,
+          "description": "Successful response containing referral code generated uuid, generated referral code, referral code status (by default set to active)",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseCreateReferral"
+          }
+        },
+        {
+          "status": 400,
+          "description": "Bad Request. This can happen if request failed to parse, customer number already existed, and owner type is invalid",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        },
+        {
+          "status": 500,
+          "description": "Internal Server Error",
+          "schema": {
+            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+          }
+        }
+      ]
+    }
+  ]
+}

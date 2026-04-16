@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Get referral by referral code",
+    "section": "Referrals",
+    "type": "API",
+    "priority": "Medium",
+    "preconditions": "No authentication required. Referral code must exist.",
+    "steps": [
+      {
+        "step": "Send a GET request to /api/v1/referrals/referral_codes/:referral_code",
+        "expected_result": "Response status code is 200. Response body contains referral code details."
+      },
+      {
+        "step": "Send a GET request to /api/v1/referrals/referral_codes/:referral_code with an invalid referral code",
+        "expected_result": "Response status code is 404. Response body contains error message."
+      },
+      {
+        "step": "Send a GET request to /api/v1/referrals/referral_codes/:referral_code without a referral code",
+        "expected_result": "Response status code is 404. Response body contains error message."
+      }
+    ]
+  },
+  {
+    "title": "Submit referral code",
+    "section": "Referrals",
+    "type": "API",
+    "priority": "Medium",
+    "preconditions": "No authentication required.",
+    "steps": [
+      {
+        "step": "Send a POST request to /api/v1/referrals/referral_codes/referee with a valid RequestSubmitReferral object",
+        "expected_result": "Response status code is 200. Response body contains success boolean."
+      },
+      {
+        "step": "Send a POST request to /api/v1/referrals/referral_codes/referee with an invalid RequestSubmitReferral object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      },
+      {
+        "step": "Send a POST request to /api/v1/referrals/referral_codes/referee without a RequestSubmitReferral object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      }
+    ]
+  },
+  {
+    "title": "Health Check",
+    "section": "Health",
+    "type": "API",
+    "priority": "Low",
+    "preconditions": "No authentication required.",
+    "steps": [
+      {
+        "step": "Send a GET request to /health",
+        "expected_result": "Response status code is 200. Response body contains success message."
+      },
+      {
+        "step": "Send a GET request to /health with an invalid method",
+        "expected_result": "Response status code is 405. Response body contains error message."
+      }
+    ]
+  },
+  {
+    "title": "Get list promo",
+    "section": "Promotions",
+    "type": "API",
+    "priority": "Medium",
+    "preconditions": "No authentication required.",
+    "steps": [
+      {
+        "step": "Send a GET request to /promotions with valid status and paymentType query parameters",
+        "expected_result": "Response status code is 200. Response body contains list promo."
+      },
+      {
+        "step": "Send a GET request to /promotions with invalid status and paymentType query parameters",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      },
+      {
+        "step": "Send a GET request to /promotions without status and paymentType query parameters",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      }
+    ]
+  },
+  {
+    "title": "Lock promo",
+    "section": "Promotions",
+    "type": "API",
+    "priority": "Medium",
+    "preconditions": "No authentication required.",
+    "steps": [
+      {
+        "step": "Send a POST request to /promotions/lock with a valid RequestPromo object",
+        "expected_result": "Response status code is 200. Response body contains rollback id and status boolean."
+      },
+      {
+        "step": "Send a POST request to /promotions/lock with an invalid RequestPromo object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      },
+      {
+        "step": "Send a POST request to /promotions/lock without a RequestPromo object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      }
+    ]
+  },
+  {
+    "title": "Redeem promo",
+    "section": "Promotions",
+    "type": "API",
+    "priority": "Medium",
+    "preconditions": "No authentication required.",
+    "steps": [
+      {
+        "step": "Send a POST request to /promotions/redeem with a valid RequestPromo object",
+        "expected_result": "Response status code is 200. Response body contains rollback id and status boolean."
+      },
+      {
+        "step": "Send a POST request to /promotions/redeem with an invalid RequestPromo object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      },
+      {
+        "step": "Send a POST request to /promotions/redeem without a RequestPromo object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      }
+    ]
+  },
+  {
+    "title": "Rollback redeemed promo",
+    "section": "Promotions",
+    "type": "API",
+    "priority": "Medium",
+    "preconditions": "No authentication required.",
+    "steps": [
+      {
+        "step": "Send a POST request to /promotions/rollback with a valid redeem_id",
+        "expected_result": "Response status code is 200. Response body contains rollback id and status boolean."
+      },
+      {
+        "step": "Send a POST request to /promotions/rollback with an invalid redeem_id",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      },
+      {
+        "step": "Send a POST request to /promotions/rollback without a redeem_id",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      }
+    ]
+  },
+  {
+    "title": "Create referral code",
+    "section": "Referrals",
+    "type": "API",
+    "priority": "Medium",
+    "preconditions": "No authentication required.",
+    "steps": [
+      {
+        "step": "Send a POST request to /referrals with a valid RequestCreateReferral object",
+        "expected_result": "Response status code is 200. Response body contains referral code generated uuid, generated referral code, referral code status (by default set to active)."
+      },
+      {
+        "step": "Send a POST request to /referrals with an invalid RequestCreateReferral object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      },
+      {
+        "step": "Send a POST request to /referrals without a RequestCreateReferral object",
+        "expected_result": "Response status code is 400. Response body contains error message."
+      }
+    ]
+  }
+]

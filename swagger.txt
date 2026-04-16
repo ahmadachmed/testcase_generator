@@ -1,0 +1,740 @@
+{
+    "schemes": [
+        "https"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "",
+        "title": "go-promo-engine API Documentation",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "Growth Team",
+            "email": "support@swagger.io"
+        },
+        "version": "1.0"
+    },
+    "host": "[Prod] https://go-promo-engine.prod.amartha.id",
+    "basePath": "/api/v1",
+    "paths": {
+        "/api/v1/referrals/referral_codes/:referral_code": {
+            "get": {
+                "security": [
+                    {
+                        "X-Secret-Key": []
+                    }
+                ],
+                "description": "Get referral by referral code",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Referral"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Referral code",
+                        "name": "referral_code",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response containing referral code details",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_models.ReferralCode"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This can happen if request failed to parse",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/referrals/referral_codes/referee": {
+            "post": {
+                "security": [
+                    {
+                        "X-Secret-Key": []
+                    }
+                ],
+                "description": "Submit referral code",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Referral"
+                ],
+                "parameters": [
+                    {
+                        "description": "Referral code",
+                        "name": "RequestSubmitReferral",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestSubmitReferral"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response containing success boolean",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseSubmitReferral"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This can happen if request failed to parse",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "description": "Checking http service health and db connection",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Health"
+                ],
+                "summary": "Health Check",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.SuccessModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        },
+        "/promotions": {
+            "get": {
+                "security": [
+                    {
+                        "X-Secret-Key": []
+                    }
+                ],
+                "description": "Get list promo with filter by code, amount and category",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Promos"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "status, query param with a string data type",
+                        "name": "status",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "paymentType, query param with a string data type",
+                        "name": "paymentType",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response containing list promo",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseListPromo"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This can happen if request failed to parse",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        },
+        "/promotions/lock": {
+            "post": {
+                "security": [
+                    {
+                        "X-Secret-Key": []
+                    }
+                ],
+                "description": "API for locking and validating the promo before redeemed",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Promos"
+                ],
+                "parameters": [
+                    {
+                        "description": "A Json payload for lock the promo",
+                        "name": "RequestPromo",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestPromo"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response containing rollback id and status boolean",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseLockPromo"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This can happen if request failed to parse",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        },
+        "/promotions/redeem": {
+            "post": {
+                "security": [
+                    {
+                        "X-Secret-Key": []
+                    }
+                ],
+                "description": "API for locking and validating the promo before redeemed",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Promos"
+                ],
+                "parameters": [
+                    {
+                        "description": "A Json payload for lock the promo",
+                        "name": "RequestPromo",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestPromo"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response containing rollback id and status boolean",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseLockPromo"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This can happen if request failed to parse",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        },
+        "/promotions/rollback": {
+            "post": {
+                "security": [
+                    {
+                        "X-Secret-Key": []
+                    }
+                ],
+                "description": "Rollback redeemed promo by redeem_id",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Promos"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response containing rollback id and status boolean",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponsePromoRollback"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This can happen if request failed to parse",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        },
+        "/referrals": {
+            "post": {
+                "security": [
+                    {
+                        "X-Secret-Key": []
+                    }
+                ],
+                "description": "API for creating referral code associated with afin registered user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Referrals"
+                ],
+                "parameters": [
+                    {
+                        "description": "A Json payload consisting of customer number (owner) and owner type",
+                        "name": "RequestCreateReferral",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestCreateReferral"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response containing referral code generated uuid, generated referral code, referral code status (by default set to active)",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseCreateReferral"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This can happen if request failed to parse, customer number already existed, and owner type is invalid",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.AdditionalInfo": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Content": {
+            "type": "object",
+            "properties": {
+                "additional_info": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.AdditionalInfo"
+                    }
+                },
+                "description": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Eligibility": {
+            "type": "object",
+            "properties": {
+                "eligible": {
+                    "type": "boolean"
+                },
+                "ineligibility_reason": {
+                    "type": "string"
+                },
+                "order": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Order"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Order": {
+            "type": "object",
+            "properties": {
+                "discount": {
+                    "type": "string"
+                },
+                "initial_amount": {
+                    "type": "string"
+                },
+                "total_amount": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.OrderPromo": {
+            "type": "object",
+            "properties": {
+                "discount": {
+                    "type": "string"
+                },
+                "initial_amount": {
+                    "type": "string"
+                },
+                "order_number": {
+                    "type": "string"
+                },
+                "product_category": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ProductCategory": {
+            "type": "object",
+            "properties": {
+                "hierarchy": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Promotions": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "content": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Content"
+                },
+                "eligibility": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Eligibility"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "rules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Rules"
+                    }
+                },
+                "targeting": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Targeting"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "validity": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Validity"
+                },
+                "value": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Value"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestCreateReferral": {
+            "type": "object",
+            "required": [
+                "owner",
+                "owner_type"
+            ],
+            "properties": {
+                "owner": {
+                    "type": "string"
+                },
+                "owner_type": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestPromo": {
+            "type": "object",
+            "required": [
+                "code",
+                "customer_number",
+                "type"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "customer_number": {
+                    "type": "string"
+                },
+                "lock": {
+                    "type": "object",
+                    "properties": {
+                        "ttl": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                "order": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.OrderPromo"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.RequestSubmitReferral": {
+            "type": "object",
+            "required": [
+                "customerNumber",
+                "referral_code",
+                "referral_type",
+                "source"
+            ],
+            "properties": {
+                "customerNumber": {
+                    "type": "string"
+                },
+                "referral_code": {
+                    "type": "string"
+                },
+                "referral_type": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseCreateReferral": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "referral_code": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseListPromo": {
+            "type": "object",
+            "properties": {
+                "promotions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Promotions"
+                    }
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseLockPromo": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "valid": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponsePromoRollback": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ResponseSubmitReferral": {
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Rules": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Targeting": {
+            "type": "object",
+            "properties": {
+                "product_category": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.ProductCategory"
+                    }
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Validity": {
+            "type": "object",
+            "properties": {
+                "end_date": {
+                    "type": "string"
+                },
+                "start_date": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_dto.Value": {
+            "type": "object",
+            "properties": {
+                "additional_info": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.ErrorModel": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "example": "50000"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "General Error"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_deliveries_http_response.SuccessModel": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "example": "success"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_models.OwnerType": {
+            "type": "string",
+            "enum": [
+                "afin",
+                "bp"
+            ],
+            "x-enum-varnames": [
+                "OwnerTypeAFin",
+                "OwnerTypeBP"
+            ]
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_models.ReferralCode": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "owner": {
+                    "type": "string"
+                },
+                "owner_type": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_models.OwnerType"
+                },
+                "referral_code": {
+                    "type": "string"
+                },
+                "status": {
+                    "$ref": "#/definitions/bitbucket_org_Amartha_go-promo-engine_internal_models.ReferralStatus"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "bitbucket_org_Amartha_go-promo-engine_internal_models.ReferralStatus": {
+            "type": "string",
+            "enum": [
+                "active",
+                "inactive"
+            ],
+            "x-enum-varnames": [
+                "ReferralStatusActive",
+                "ReferralStatusInActive"
+            ]
+        }
+    }
+}
